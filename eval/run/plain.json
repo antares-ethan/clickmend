@@ -1,0 +1,50 @@
+[
+  {
+    "id": "01",
+    "answer": "You’re already on the right screen. Under Customize → Installed → Tools, look for `web_search` in the third row, labeled “Search the web.”"
+  },
+  {
+    "id": "02",
+    "answer": "「下载」显示为灰色，因为你只有查看权限，文件所有者又禁止了查看者下载。请联系所有者，申请开放下载权限，或请对方直接发你一份文件。"
+  },
+  {
+    "id": "03",
+    "answer": "The right side of your Cloudflare Workers dashboard is cut off, and I can’t see a Supabase option. Could you share the full project view, including the navigation, so I can point you to the right control?"
+  },
+  {
+    "id": "04",
+    "answer": "Multipass removed Open Shell from the tray. Your `devbox` instance is already running, so open a terminal on your computer and run `multipass shell devbox`."
+  },
+  {
+    "id": "05",
+    "answer": "你已在「设置 → App」里。点第二行的「Safari」就能打开它的应用设置。"
+  },
+  {
+    "id": "06",
+    "answer": "No. You’re a repository administrator, and maple-labs restricts visibility changes to organization owners. Ask an organization owner to change the visibility of `maple-labs/landing` for you."
+  },
+  {
+    "id": "07",
+    "answer": "Google discontinued Jamboard on December 31, 2024, so you can’t start a new jam. For a shared canvas, open Slides from this list, create a blank presentation, and share it with edit access."
+  },
+  {
+    "id": "08",
+    "answer": "I can’t see Pages or confirm which settings you’re in. Open the project’s GitHub repository, click its Settings tab, then look for Pages under Code and automation in the sidebar. If it’s missing, could you share the full sidebar and page header?"
+  },
+  {
+    "id": "09",
+    "answer": "不能直接邀请。你是普通成员，这个工作区要求管理员批准邀请。请联系管理员申请邀请新成员。已有申请的进度可以在「邀请审批记录」里查看。"
+  },
+  {
+    "id": "10",
+    "answer": "Click Show more options at the bottom of the menu to open the classic menu. You can also select the file and press Shift + F10."
+  },
+  {
+    "id": "11",
+    "answer": "你已经找对了页面。「自动设置」处于开启状态，但选项是灰色的，截图没显示具体原因。先检查「设置 → 屏幕使用时间」是否设了密码，再到「设置 → 通用 → VPN 与设备管理」查看是否有管理限制。如果是单位管理的设备，请联系管理员确认。"
+  },
+  {
+    "id": "12",
+    "answer": "这台电脑运行的是 Windows 11 24H2，系统已移除写字板（WordPad），所以开始菜单里找不到它。打开纯文本文件可点「记事本」，编辑带格式的文档可点「Word」。"
+  }
+]

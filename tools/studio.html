@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><title>Fieldwork · illustrative screens</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;display:grid;grid-template-columns:211px 1fr;font:17px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#192e32;background:#fcfcf9;width:960px;height:570px}
+aside{background:#173c37;color:#d2e5db;padding:27px 16px;display:flex;flex-direction:column}
+b{font-weight:640}
+#logo{font-size:24px;letter-spacing:-1px;display:flex;align-items:center;gap:9px;margin:0 0 57px 9px;color:white}
+#logo i{width:25px;height:25px;border-radius:70% 0 70% 0;background:linear-gradient(135deg,#e5fda6 47%,transparent 47% 54%,#9fdb9f 54%)}
+nav{display:grid;gap:6px}
+nav div,aside footer{display:flex;gap:14px;align-items:center;padding:12px 14px}
+nav svg,main svg.inline{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.active{background:#31584d;color:#efffd1;border-radius:9px}
+aside footer{font-size:16px;margin-top:auto;color:white}
+aside footer b{display:grid;place-items:center;border-radius:50%;background:#c9dec7;color:#1d4b40;width:32px;height:32px;font-size:13px}
+main{padding:33px 38px}
+.eyebrow{color:#657871;font:600 13px/1.4 ui-monospace,monospace;letter-spacing:.1em}
+header,.stack,.tail{display:flex;align-items:center;justify-content:space-between}
+header{margin:15px 0 29px;min-height:51px}
+h1{font-size:36px;letter-spacing:-1.2px;margin:0}
+.action{display:flex;align-items:center;gap:10px;font-size:17px;color:white;background:#1a5848;padding:12px 18px;border-radius:8px;font-weight:600}
+section{padding:23px 27px;border-radius:15px;border:1px solid #dce4e1;background:white}
+h2{margin:0;color:#4a625d;font-weight:510;font-size:18px}
+.value{font-size:35px;font-weight:605;letter-spacing:-1px;margin:3px 0}
+.value small{font-size:16px;font-weight:530;letter-spacing:0;color:#23705a;margin-left:7px}
+.picker{display:flex;align-items:center;gap:12px;border-radius:7px;padding:10px 13px;font-size:15px;border:1px solid #d7dfda}
+#plot{margin:14px 0 7px;display:block;width:100%}
+.tail{border-top:1px solid #e5ebe9;padding-top:17px;color:#647773;font-size:16px;min-height:61px}
+.low{color:#1c5d50;background:#e9f4ee;font-size:16px;padding:9px 15px}
+#notice{font-size:16px;color:#7d4920;display:none;padding:12px 17px;background:#fff0d3;border-radius:9px;margin-top:14px}
+[data-view=before] #primary,[data-view=oldgone] #primary,[data-view=gone] #primary,[data-view=crop] #primary{display:none}
+#secondary{display:none}
+[data-view=before] #secondary,[data-view=oldgone] #secondary{display:flex}
+[data-view=locked] #primary{background:#dde3e1;color:#626f69}
+[data-view=locked] #notice,[data-view=gone] #notice{display:block}
+[data-view=crop] main{position:relative}
+[data-view=crop] main::after{content:"";position:absolute;inset:0 0 0 60%;background:repeating-linear-gradient(135deg,#ebf0ec 0 8px,#e6ebe7 8px 16px);border-left:2px dashed #acbbb2}
+</style>
+<body>
+<aside>
+<div id="logo"><i></i><b>Fieldwork</b></div>
+<nav>
+<div><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v11h-6v-7H9v7H3z"/></svg>Overview</div>
+<div class="active"><svg viewBox="0 0 24 24"><path d="M4 20h17M5 15v-4m6 4V4m6 11V7"/></svg>Reports</div>
+<div><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21v-2q7-8 14 0v2M17 4q6 4 0 8m1 3q4 1 4 5"/></svg>Members</div>
+<div><svg viewBox="0 0 24 24"><path d="M3 8h18v13H3zM2 3h20v5H2zM9 12h6"/></svg>Archive</div>
+</nav>
+<footer><b>JS</b>Jun Studio</footer>
+</aside>
+<main>
+<div class="eyebrow">REPORTS &nbsp; / &nbsp; AUDIENCE</div>
+<header><h1>Monthly report</h1><div class="action" id="primary"><svg class="inline" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download CSV</div></header>
+<section>
+<div class="stack"><div><h2>Unique readers</h2><div class="value">18,240 <small>↗ 12.4%</small></div></div><div class="picker">November <svg class="inline" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></div></div>
+<svg id="plot" viewBox="0 0 610 157">
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#65c1a0" stop-opacity=".46"/><stop offset="1" stop-color="#65c1a0" stop-opacity=".02"/></linearGradient></defs>
+<path d="M1 10H608M1 46H608M1 82H608M1 118H608" stroke="#dce4df" stroke-dasharray="5 5"/>
+<path id="line" d="M2 110Q16 103 30 104T61 94T92 92T124 73T158 75T188 84T218 70T250 49T278 57T305 63T336 64T370 49T405 34T432 49T470 56T508 40T536 30T563 34T606 10" fill="none" stroke="#258463" stroke-width="3.5"/>
+<circle cx="604" cy="11" r="5" fill="#248263" stroke="white" stroke-width="2"/>
+<g font-size="14" fill="#6b8078"><text x="0" y="148">Nov 1</text><text x="135" y="148">Nov 8</text><text x="275" y="148">Nov 15</text><text x="421" y="148">Nov 22</text><text x="559" y="148">Nov 30</text></g>
+</svg>
+<div class="tail"><span>30 days · All readers</span><div id="secondary" class="action low">Export CSV</div></div>
+</section>
+<div id="notice">Only workspace owners can download reports.</div>
+</main>
+<script>
+const line=document.getElementById("line");
+const area=line.cloneNode(false);
+area.removeAttribute("id");area.setAttribute("d",line.getAttribute("d")+"V118H2Z");
+area.setAttribute("fill","url(#g)");area.setAttribute("stroke","none");line.before(area);
+function show(){
+  document.body.dataset.view=location.hash.slice(1)||"now";
+  document.getElementById("notice").textContent=location.hash==="#gone"?"Release 4.0 removed scheduled emails. Existing reports remain available.":"Only workspace owners can download reports.";
+  document.getElementById("secondary").textContent=location.hash==="#oldgone"?"Schedule email":"Export CSV";
+}
+show();window.onhashchange=show;
+</script>
+</body>
+</html>

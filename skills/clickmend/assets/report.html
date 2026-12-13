@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-@@HASH@@'; base-uri 'none'; form-action 'none'">
+<title>ClickMend</title>
+<style>
+:root{--ink:#172b27;--muted:#52635d;--line:#cdd5cd;--paper:#f8f8f3;--signal:#ff5520;--forest:#126249;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;overflow-wrap:anywhere}
+button,a,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--forest)}
+button,a{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:44px;border:1px solid transparent;background:transparent;font-size:14px;font-weight:600;padding:8px 14px;text-decoration:none;border-radius:9px;transition:transform .15s,background .15s,box-shadow .15s}
+button:hover,a:hover{background:#e4e9e2;transform:translateY(-1px)}button:active,a:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #ce4416;outline-offset:3px}
+header,nav,.bar,.brand,.actions,.switch,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.bar,footer{justify-content:space-between}
+header{min-height:86px;border-bottom:1px solid var(--line);padding:14px 0}
+.shell{max-width:1440px;width:91%;margin:0 auto}
+.brand{font-size:23px;font-weight:750;letter-spacing:-1px;line-height:1}
+svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.brand svg{width:34px;height:34px;stroke:none}
+.tag,dt,.state,footer{font:600 12px/1.4 var(--mono);letter-spacing:.075em;text-transform:uppercase;color:var(--muted)}
+.tag{border-left:1px solid var(--line);padding-left:15px;margin-left:6px;letter-spacing:.04em}
+.solid{background:var(--ink);color:white}.solid:hover{background:#254b40}
+#examples{margin-top:22px;gap:4px}#examples button{font-size:14px;padding:8px 15px}
+[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #172b2716;border:1px solid var(--line)}
+#examples [aria-pressed=true]{color:var(--forest);box-shadow:inset 0 -2px var(--forest);border-color:#9cb8aa}
+main{display:grid;grid-template-columns:minmax(235px,30fr) minmax(0,68fr);gap:5%;align-items:start;padding:clamp(40px,6vh,92px) 0 50px;min-height:65vh;animation:enter .35s ease-out}
+article{padding-top:5px}h1{letter-spacing:-.045em;line-height:1.06;font-size:clamp(35px,3.55vw,57px);margin:18px 0 30px;font-weight:670;text-wrap:balance}
+:lang(zh) h1{letter-spacing:-.025em;line-height:1.21}
+.state{display:flex;align-items:center;gap:9px;color:var(--forest)}
+.state::before{content:'';border:3px solid currentColor;border-radius:50%;width:6px;height:6px}
+body[data-state=restricted] .state,body[data-state=unknown] .state,body[data-state=removed] .state{color:#9e451b}
+dl{margin:0}dt{margin:23px 0 6px}dd{margin:0;font-size:16px;color:#44534e}
+[data-state=moved] #old,[data-state=removed] #old{text-decoration:line-through;text-decoration-color:#d16136;text-decoration-thickness:2px}
+#advice{color:var(--ink);font-size:clamp(21px,1.65vw,28px);font-weight:600;line-height:1.26;letter-spacing:-.02em}
+#nowLabel{color:var(--forest)}.rule{border-top:1px solid var(--line);padding-top:21px}
+#source{font-size:14px;overflow-wrap:anywhere}
+.bar{margin-bottom:15px;gap:6px}.switch{background:#e9ede6;border-radius:11px;gap:1px;padding:3px}
+.switch button{padding:7px 14px}#expand{padding:8px 10px}
+.frame{background-color:#dde8dd;background-image:radial-gradient(#bac9be 0.75px,transparent 0.95px);background-size:12px 12px;border-radius:16px;border:1px solid #cad8cb;padding:clamp(15px,3.1vw,56px);overflow:hidden;position:relative}
+.stage{position:relative;display:grid;align-items:center;background:white;isolation:isolate;overflow:hidden;border-radius:9px;box-shadow:0 18px 40px -18px #203c3866,0 3px 8px #203c3814,0 0 0 1px #203c381a}
+.stage img{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain}
+.stage #prior{position:absolute;inset:0;height:100%;background:#fff;clip-path:inset(0 50% 0 0)}
+#handle{position:absolute;background:var(--ink);top:0;bottom:0;width:2px;left:50%;pointer-events:none}
+#handle span{display:grid;place-items:center;background:var(--ink);position:absolute;color:white;border:2px solid white;box-shadow:0 3px 9px #0003;border-radius:50%;width:38px;height:38px;top:50%;left:50%;transform:translate(-50%,-50%);font-size:23px}
+#scrub{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;opacity:0}
+.stage:focus-within{outline:3px solid #ca461a;outline-offset:3px}
+.stage.single #prior,.stage.single #handle,.stage.single #scrub{display:none}
+footer{padding:20px 0 28px;border-top:1px solid var(--line);font-size:11px;line-height:1.55}
+dialog{width:96vw;max-width:none;max-height:95vh;border:0;border-radius:12px;padding:12px;background:#eff1eb;color:var(--ink)}
+dialog::backdrop{background:#112422cf}dialog .bar{position:sticky;top:0;background:inherit}
+#large{display:block;margin:auto;max-width:100%}dialog.zoom #large{max-width:none}
+#fallback textarea{width:100%;min-height:140px;margin-top:12px}
+@keyframes enter{from{transform:translateY(6px);opacity:.1}}
+@media(max-width:940px){main{gap:4%;grid-template-columns:minmax(200px,32fr) minmax(0,68fr)}.frame{padding:15px}.switch button{padding-inline:10px}.bar{gap:3px}.tag{display:none}}
+@media(max-width:760px){.shell{width:90%}header{min-height:72px}.brand{font-size:20px;gap:5px}.brand svg{width:28px;height:28px}.actions{gap:2px}main{display:flex;flex-direction:column;gap:26px;min-height:0;padding:30px 0}article,section{width:100%}article{padding-top:0}h1{margin:13px 0 20px}.switch button,#expand{font-size:13px;padding:6px 9px}#expand span{display:none}#expand{width:44px}#examples{display:grid;grid-template-columns:1fr 1fr;margin-top:14px}#examples button{font-size:13px;padding:5px}dt{margin:15px 0 4px}.rule{padding-top:13px}.frame{padding:12px;border-radius:10px}.stage{border-radius:6px}.actions a,.actions button{padding:7px 10px}#download span{display:none}#download{width:44px}footer{font-size:10px}}
+@media(max-width:390px){.brand{font-size:18px}.actions button svg{display:none}.actions button{font-size:13px}.bar .switch button{padding-inline:6px;font-size:12px}.frame{padding:8px}.shell{width:92%}header{gap:4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:white}.actions,nav,.bar,footer{display:none!important}main{display:block}section{margin-top:20px}.stage{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#ff5520"/><path fill="white" d="M8 7l21 9-9 3 5.4 7.4-3.7 2.7L16 21l-5 7z"/></svg>ClickMend<span id="edition" class="tag"></span></div>
+<div class="actions">
+<a id="download" download="clickmend.png"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>PNG</span></a>
+<button class="solid" id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg><span></span></button>
+</div>
+</header>
+<div id="fallback" hidden><textarea readonly></textarea></div>
+<nav id="examples" hidden></nav>
+<noscript>Open step.md for the text correction.</noscript>
+<main>
+<article aria-live="polite">
+<div class="state" id="state"></div>
+<h1 id="goal"></h1>
+<dl>
+<dt id="oldTitle"></dt><dd id="old"></dd>
+<dt id="nowLabel"></dt><dd id="advice"></dd>
+<dt id="why" class="rule"></dt><dd id="evidence"></dd>
+<dt id="credit"></dt><dd id="source"></dd>
+</dl>
+</article>
+<section>
+<div class="bar">
+<div class="switch" role="group">
+<button id="past"></button><button id="compare"></button><button id="present" aria-pressed="true"></button>
+</div>
+<button id="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg><span></span></button>
+</div>
+<div class="frame">
+<div id="stage" class="stage single">
+<img id="now" alt="">
+<img id="prior" alt="">
+<div id="handle"><span>↔</span></div>
+<input type="range" min="0" max="100" id="scrub" value="50">
+</div>
+</div>
+</section>
+</main>
+<footer><span id="privacy"></span><span>ClickMend / 01</span></footer>
+</div>
+<dialog id="viewer"><div class="bar"><button id="size"></button><button id="close" class="solid"></button></div><img id="large" alt=""></dialog>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const entries=JSON.parse($("data").textContent);
+let item,zh,tab,copyTimer;
+const label=(en,cn)=>zh?cn:en;
+const set=(id,value)=>$(id).textContent=value;
+function scrub(){
+  const value=$("scrub").value;
+  $("prior").style.clipPath="inset(0 "+(100-value)+"% 0 0)";
+  $("handle").style.left=value+"%";
+  $("scrub").setAttribute("aria-valuetext",value+label("% old","% 旧图"));
+}
+function select(mode){
+  tab=mode;
+  for(const id of ["past","compare","present"]) $(id).setAttribute("aria-pressed",String(mode===id));
+  $("stage").classList.toggle("single",mode!=="compare");
+  $("now").src=mode==="past"?item.before:item.current;
+  $("now").alt=mode==="past"?item.old:item.evidence;
+  if(mode==="compare"){
+    $("prior").src=item.before;$("prior").alt=item.old;
+    $("scrub").value=50;scrub();
+  }
+}
+function resetCopy(){
+  clearTimeout(copyTimer);$("copy").querySelector("span").textContent=label("Copy step","复制说明");
+}
+function show(n){
+  item=entries[n];zh=item.lang==="zh";
+  document.documentElement.lang=zh?"zh-CN":"en";document.body.dataset.state=item.status;
+  document.title=item.goal+" · ClickMend";
+  const demo=entries.length>1;
+  $("examples").hidden=!demo;
+  $("examples").setAttribute("aria-label",label("Examples","示例"));
+  Array.from($("examples").children).forEach((btn,i)=>btn.setAttribute("aria-pressed",String(i===n)));
+  set("edition",demo?label("Interactive demo","交互演示"):label("Step correction","教程修正"));
+  for(const id of ["state","goal","old","advice","why","evidence","source"])set(id,item[id]||"");
+  set("oldTitle",zh?"原步骤":"Old step");
+  const headings={unknown:label("Please clarify","需要确认"),restricted:label("Requirement","所需权限"),removed:label("Correction","修正说明")};
+  set("nowLabel",headings[item.status]||label("Next step","下一步"));
+  set("credit",label("Source","来源"));$("credit").hidden=$("source").hidden=!item.source;
+  $("download").hidden=!item.target;$("download").href=item.current;
+  $("download").title=label("Save marked PNG","保存标注图");$("download").setAttribute("aria-label",$("download").title);
+  $("fallback").hidden=true;resetCopy();
+  set("past",label("Guide","旧教程"));set("present",label("Now","当前界面"));set("compare",label("Compare","对照"));
+  $("past").hidden=$("compare").hidden=!item.before;
+  $("present").disabled=!item.before;
+  $("scrub").setAttribute("aria-label",label("Drag to compare","拖动对照新旧界面"));
+  document.querySelector(".switch").setAttribute("aria-label",label("Screenshot","截图模式"));
+  $("expand").title=label("Enlarge","放大图片");$("expand").setAttribute("aria-label",$("expand").title);
+  $("expand").querySelector("span").textContent=$("expand").title;
+  set("close",label("Close","关闭"));
+  $("viewer").setAttribute("aria-label",label("Larger screenshot","放大截图"));
+  set("privacy",demo?label("Illustrative screens · Preset decisions","模拟界面 · 预设判断"):label("Screenshots embedded · Review before sharing","已嵌入完整截图 · 分享前请检查"));
+  select("present");
+}
+for(const [i,example] of entries.entries()){
+  const button=document.createElement("button");button.textContent=example.state;
+  button.onclick=()=>show(i);$("examples").append(button);
+}
+for(const id of ["past","compare","present"]) $(id).onclick=()=>select(id);
+$("scrub").oninput=scrub;
+$("copy").onclick=async()=>{
+  const active=item;
+  resetCopy();
+  try{
+    await navigator.clipboard.writeText(active.markdown);
+    if(active!==item)return;
+    $("copy").querySelector("span").textContent=label("Copied","已复制");
+    copyTimer=setTimeout(resetCopy,1800);
+  }catch{
+    if(active!==item)return;
+    const field=document.querySelector("#fallback textarea");
+    field.setAttribute("aria-label",label("Copy this text","复制以下说明"));
+    field.value=active.markdown;$("fallback").hidden=false;field.focus();field.select();
+  }
+};
+$("expand").onclick=()=>{
+  $("viewer").classList.remove("zoom");set("size",label("Actual size","查看原图"));
+  $("large").src=$("now").src;$("large").alt=$("now").alt;$("viewer").showModal();
+};
+$("size").onclick=()=>set("size",$("viewer").classList.toggle("zoom")?label("Fit to window","适应窗口"):label("Actual size","查看原图"));
+$("close").onclick=()=>$("viewer").close();
+show(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "ClickMend"
+  short_description: "Find the next visible step when a tutorial is outdated"
+  default_prompt: "Use $clickmend to compare this old tutorial step with my screen and mark what I can do next."

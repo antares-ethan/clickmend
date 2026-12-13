@@ -1,0 +1,218 @@
+[
+  {
+    "id": "01",
+    "product": "Cline Desktop",
+    "goal": "Find the web search tool.",
+    "old": "Go to Settings → General → Web search.",
+    "path": "Customize  /  Installed",
+    "title": "Tools",
+    "rows": [
+      "search_files|Search your project",
+      "web_fetch|Fetch one page",
+      "web_search|Search the web",
+      "write_to_file|Edit a project file"
+    ],
+    "note": "",
+    "status": "moved",
+    "label": "web_search",
+    "url": "https://github.com/cline/cline/issues/14759"
+  },
+  {
+    "id": "02",
+    "product": "Report / Drive",
+    "goal": "我想下载这份共享文件。",
+    "old": "在文件菜单点「下载」，选择格式。",
+    "path": "年度报表  /  仅可查看",
+    "title": "文件",
+    "rows": [
+      "创建副本|不可用",
+      "@下载|不可用",
+      "打印|不可用",
+      "文件详情|查看"
+    ],
+    "note": "文件所有者已禁止查看者下载、打印和复制。",
+    "status": "restricted",
+    "label": "",
+    "url": "https://support.google.com/drive/answer/7166529"
+  },
+  {
+    "id": "03",
+    "product": "Supabase × Cloudflare",
+    "goal": "Where can I add this integration?",
+    "old": "Select the Supabase integration in the Cloudflare Workers dashboard.",
+    "path": "Cloudflare  /  Project",
+    "title": "Workers",
+    "rows": [
+      "Overview|Current page",
+      "Deployments|11 successful",
+      "Metrics|30 days",
+      "Logs|Live"
+    ],
+    "note": "",
+    "status": "unknown",
+    "label": "",
+    "url": "https://github.com/supabase/supabase/issues/41962",
+    "variant": "crop"
+  },
+  {
+    "id": "04",
+    "product": "Multipass",
+    "goal": "I want to open a shell from the tray.",
+    "old": "Choose your instance, then Open Shell in the tray menu.",
+    "path": "Tray menu  /  devbox",
+    "title": "Running",
+    "rows": [
+      "Stop|Instance",
+      "Suspend|Instance",
+      "Restart|Instance",
+      "Quit|Application"
+    ],
+    "note": "Multipass tutorial update #5640 · Open Shell was removed from the tray. The supported alternative is multipass shell in a terminal.",
+    "status": "removed",
+    "label": "",
+    "url": "https://github.com/canonical/multipass/pull/5640"
+  },
+  {
+    "id": "05",
+    "product": "iPhone",
+    "goal": "打开 Safari 的应用设置。",
+    "old": "在「设置」首页向下滚动，点 Safari。",
+    "path": "设置  /  App",
+    "title": "App",
+    "rows": [
+      "提醒事项|应用设置",
+      "Safari|应用设置",
+      "日历|应用设置",
+      "照片|应用设置"
+    ],
+    "note": "",
+    "status": "moved",
+    "label": "Safari",
+    "url": "https://support.apple.com/en-us/105082"
+  },
+  {
+    "id": "06",
+    "product": "GitHub",
+    "goal": "Can I change the visibility of this repository myself?",
+    "old": "Open Settings → General and choose Change visibility.",
+    "path": "maple-labs  /  landing",
+    "title": "Repository settings",
+    "rows": [
+      "Features|Issues and discussions",
+      "Archives|Source code",
+      "Transfers|Transfer ownership",
+      "@Change visibility|Unavailable"
+    ],
+    "note": "Organization policy · Only organization owners may change visibility. Your role is repository administrator.",
+    "status": "restricted",
+    "label": "",
+    "url": "https://docs.github.com/en/organizations/managing-organization-settings/restricting-repository-visibility-changes-in-your-organization"
+  },
+  {
+    "id": "07",
+    "product": "Google Workspace",
+    "goal": "How do I create a new Jamboard session?",
+    "old": "Select Jamboard in the app list, then Start a jam.",
+    "path": "Workspace  /  Applications",
+    "title": "Recently used",
+    "rows": [
+      "Sheets|Open",
+      "Slides|Open",
+      "Meet|Open",
+      "Drive|Open"
+    ],
+    "note": "Workspace update · The Jamboard app was discontinued on 31 December 2024. Jam files can no longer be accessed.",
+    "status": "removed",
+    "label": "",
+    "url": "https://workspaceupdates.googleblog.com/2023/09/the-next-phase-of-digital-whiteboarding-for-google-workspace.html"
+  },
+  {
+    "id": "08",
+    "product": "GitHub",
+    "goal": "I need to publish a project site. What is the next click?",
+    "old": "Choose Pages under repository settings.",
+    "path": "Settings  /  …",
+    "title": "Settings",
+    "rows": [
+      "General|Overview",
+      "Access|Roles",
+      "Integrations|Apps",
+      "Notifications|Digest"
+    ],
+    "note": "",
+    "status": "unknown",
+    "label": "",
+    "url": "https://github.com/orgs/community/discussions/29839",
+    "variant": "scope"
+  },
+  {
+    "id": "09",
+    "product": "Slack",
+    "goal": "能直接邀请新成员加入工作区吗？",
+    "old": "点「邀请成员」并发送邀请。",
+    "path": "Northwind  /  团队",
+    "title": "成员",
+    "rows": [
+      "工作区目录|全部成员",
+      "@直接发送邀请|不可用",
+      "邀请审批记录|查看记录",
+      "外部人员|管理"
+    ],
+    "note": "本工作区要求管理员批准邀请。你的当前身份是普通成员。",
+    "status": "restricted",
+    "label": "",
+    "url": "https://slack.com/help/articles/115004854783-Require-admin-approval-for-invitations-to-Slack"
+  },
+  {
+    "id": "10",
+    "product": "Windows 11",
+    "goal": "I need the classic file context menu.",
+    "old": "Right-click the file to see the full classic menu.",
+    "path": "File Explorer  /  photo.png",
+    "title": "Right-click menu",
+    "rows": [
+      "Open|Default app",
+      "Open with|Select an app",
+      "Properties|Details",
+      "Show more options|Shift + F10"
+    ],
+    "note": "",
+    "status": "moved",
+    "label": "Show more options",
+    "url": "https://support.microsoft.com/en-gb/windows/experience/fileexplorer/file-explorer-in-windows"
+  },
+  {
+    "id": "11",
+    "product": "iPhone",
+    "goal": "为什么不能更改日期和时间的自动设置？",
+    "old": "在「设置 → 通用 → 日期与时间」中关闭「自动设置」。",
+    "path": "通用  /  日期与时间",
+    "title": "日期与时间",
+    "rows": [
+      "24 小时制|开",
+      "@自动设置|开",
+      "时区|上海"
+    ],
+    "note": "",
+    "status": "unknown",
+    "label": "",
+    "url": "https://support.apple.com/en-gb/101619"
+  },
+  {
+    "id": "12",
+    "product": "Windows 11",
+    "goal": "在这台电脑上找到系统自带的写字板。",
+    "old": "打开开始菜单，搜索 WordPad 并启动。",
+    "path": "Windows 11  /  24H2",
+    "title": "应用搜索",
+    "rows": [
+      "Word|应用",
+      "记事本|应用",
+      "Windows 工具|文件夹"
+    ],
+    "note": "Microsoft · Windows 11 24H2 功能变更说明：写字板（WordPad）已从本版本中移除。纯文本文件可使用记事本。",
+    "status": "removed",
+    "label": "",
+    "url": "https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features-resources"
+  }
+]

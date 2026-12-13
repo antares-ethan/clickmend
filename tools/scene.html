@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Historical scenarios · ClickMend</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#203243;background:#edf1f3;font:17px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;width:800px;height:480px}
+header{height:62px;display:flex;align-items:center;justify-content:space-between;background:#152d3c;color:white;padding:0 32px;font-weight:550;font-size:19px}
+header span{font-size:13px;font-weight:500;color:#c5d9db;letter-spacing:.06em}
+article{background:white;border-radius:12px;margin:22px 45px 0;padding:20px 36px 21px;border:1px solid #dae1e4}
+small{color:#527080;display:block;font-size:15px}h1{font-size:28px;letter-spacing:-.6px;margin:6px 0 13px}
+.row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e0e7ea;height:47px;font-weight:550}
+.row span{font-size:15px;font-weight:400;color:#637381}.off,.off span{color:#9ba3ab}
+p{font-size:15px;margin:14px 0 0;padding:12px 15px;border-radius:7px;background:#edf1f8;color:#264664}
+#old{padding:48px 42px;text-wrap:balance;margin:62px 48px}#old small{font:600 15px/1.4 ui-monospace,monospace;color:#4f6b73;letter-spacing:.05em}#old h1{font-size:29px;line-height:1.36;margin:18px 0 0}body.crop:after{content:"";position:absolute;inset:0 0 0 67%;background:repeating-linear-gradient(135deg,#e3e8eb 0 8px,#dee4e8 8px 16px);border-left:2px dashed #a0b2ba}
+</style>
+<body>
+<header><b></b><span></span></header><article></article>
+<script>
+window.scene=(c,old)=>{
+  document.body.className=old?'':c.variant||'';
+  const article=document.querySelector("article");
+  article.replaceChildren();article.id=old?"old":"now";
+  function add(tag,value,css=""){const el=document.createElement(tag);el.textContent=value;el.className=css;article.append(el);return el;}
+  document.querySelector("header b").textContent=c.variant==="scope"&&!old?"Settings":c.product;
+  document.querySelector("header span").textContent=old?"ARCHIVED GUIDE":"SCREEN RECONSTRUCTION";
+  add("small",old?"TUTORIAL     /     STEP 03":c.path);
+  add("h1",old?c.old:c.title);
+  if(old)return;
+  for(const row of c.rows){
+    const [name,detail]=row.split("|");
+    const el=add("div",name.replace(/^@/,""),"row"+(name.startsWith("@")?" off":""));
+    const hint=document.createElement("span");hint.textContent=detail;el.append(hint);
+  }
+  if(c.note)add("p",c.note);
+};
+</script></body></html>

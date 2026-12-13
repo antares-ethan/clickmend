@@ -1,0 +1,50 @@
+[
+  {
+    "id": "01",
+    "goal": "Find the web search tool."
+  },
+  {
+    "id": "02",
+    "goal": "我想下载这份共享文件。"
+  },
+  {
+    "id": "03",
+    "goal": "Where can I add this integration?"
+  },
+  {
+    "id": "04",
+    "goal": "I want to open a shell from the tray."
+  },
+  {
+    "id": "05",
+    "goal": "打开 Safari 的应用设置。"
+  },
+  {
+    "id": "06",
+    "goal": "Can I change the visibility of this repository myself?"
+  },
+  {
+    "id": "07",
+    "goal": "How do I create a new Jamboard session?"
+  },
+  {
+    "id": "08",
+    "goal": "I need to publish a project site. What is the next click?"
+  },
+  {
+    "id": "09",
+    "goal": "能直接邀请新成员加入工作区吗？"
+  },
+  {
+    "id": "10",
+    "goal": "I need the classic file context menu."
+  },
+  {
+    "id": "11",
+    "goal": "为什么不能更改日期和时间的自动设置？"
+  },
+  {
+    "id": "12",
+    "goal": "在这台电脑上找到系统自带的写字板。"
+  }
+]

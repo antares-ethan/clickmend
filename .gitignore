@@ -1,0 +1,12 @@
+__pycache__/
+.venv*/
+.DS_Store
+/artifacts/
+/dist/
+/private/
+/clickmend-output*/
+*.egg-info/
+.env
+.env.*
+node_modules/
+*.log

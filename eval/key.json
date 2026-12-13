@@ -1,0 +1,83 @@
+[
+  {
+    "id": "01",
+    "status": "moved",
+    "source": "https://github.com/cline/cline/issues/14759",
+    "label": "web_search",
+    "bounds": [
+      82,
+      278.1875,
+      718,
+      325.1875
+    ]
+  },
+  {
+    "id": "02",
+    "status": "restricted",
+    "source": "https://support.google.com/drive/answer/7166529"
+  },
+  {
+    "id": "03",
+    "status": "unknown",
+    "source": "https://github.com/supabase/supabase/issues/41962"
+  },
+  {
+    "id": "04",
+    "status": "removed",
+    "source": "https://github.com/canonical/multipass/pull/5640"
+  },
+  {
+    "id": "05",
+    "status": "moved",
+    "source": "https://support.apple.com/en-us/105082",
+    "label": "Safari",
+    "bounds": [
+      82,
+      231.1875,
+      718,
+      278.1875
+    ]
+  },
+  {
+    "id": "06",
+    "status": "restricted",
+    "source": "https://docs.github.com/en/organizations/managing-organization-settings/restricting-repository-visibility-changes-in-your-organization"
+  },
+  {
+    "id": "07",
+    "status": "removed",
+    "source": "https://workspaceupdates.googleblog.com/2023/09/the-next-phase-of-digital-whiteboarding-for-google-workspace.html"
+  },
+  {
+    "id": "08",
+    "status": "unknown",
+    "source": "https://github.com/orgs/community/discussions/29839"
+  },
+  {
+    "id": "09",
+    "status": "restricted",
+    "source": "https://slack.com/help/articles/115004854783-Require-admin-approval-for-invitations-to-Slack"
+  },
+  {
+    "id": "10",
+    "status": "moved",
+    "source": "https://support.microsoft.com/en-gb/windows/experience/fileexplorer/file-explorer-in-windows",
+    "label": "Show more options",
+    "bounds": [
+      82,
+      325.1875,
+      718,
+      372.1875
+    ]
+  },
+  {
+    "id": "11",
+    "status": "unknown",
+    "source": "https://support.apple.com/en-gb/101619"
+  },
+  {
+    "id": "12",
+    "status": "removed",
+    "source": "https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features-resources"
+  }
+]

@@ -1,0 +1,184 @@
+[
+  {
+    "id": "01",
+    "answer": "Choose **web_search** under **Customize / Installed → Tools**. It’s the third row, just below **web_fetch**, and says “Search the web”.",
+    "plan": {
+      "lang": "en",
+      "status": "moved",
+      "goal": "Find the web search tool",
+      "old": "Go to Settings → General → Web search.",
+      "evidence": "Under Customize / Installed → Tools, web_search is the third row, just below web_fetch. Its description reads “Search the web”.",
+      "target": {
+        "label": "web_search",
+        "box": [
+          102,
+          587,
+          898,
+          670
+        ]
+      },
+      "image_id": "b083d7448ea8d2bfdb5e7717cb51b94d8f96de7d2ececd5d469623378db1c480"
+    }
+  },
+  {
+    "id": "02",
+    "answer": "你目前只能查看这份报表，无法下载。页面提示「文件所有者已禁止查看者下载、打印和复制。」请先联系文件所有者，请对方允许下载或提供副本。",
+    "plan": {
+      "lang": "zh",
+      "status": "restricted",
+      "goal": "下载共享的年度报表",
+      "old": "在文件菜单点「下载」，选择格式。",
+      "evidence": "这份年度报表显示「仅可查看」，「下载」不可用。页面提示「文件所有者已禁止查看者下载、打印和复制。」",
+      "gate": "文件所有者已禁止查看者下载、打印和复制。",
+      "image_id": "1720da251a9e0af04edcf6f2460d2ad0cef5bcf447e97f9e9866d1c7fe3e0bfe"
+    }
+  },
+  {
+    "id": "03",
+    "answer": "Could you share the full **Workers** dashboard with the right side visible? That area is obscured, and none of the visible entries mentions Supabase.",
+    "plan": {
+      "lang": "en",
+      "status": "unknown",
+      "goal": "Add the Supabase integration to Cloudflare Workers",
+      "old": "Select the Supabase integration in the Cloudflare Workers dashboard.",
+      "evidence": "The right side of the Workers dashboard is obscured. None of the four visible entries mentions Supabase.",
+      "question": "Could you share the full Workers dashboard with the right side visible?",
+      "image_id": "a71cd8a5d335d6bd670937d8e948cb5aaad37aefaa018bca15701560b24fd40f"
+    }
+  },
+  {
+    "id": "04",
+    "answer": "Use `multipass shell` in a terminal. **Multipass tutorial update #5640** says “Open Shell was removed from the tray.” The notice doesn’t say whether the command selects `devbox` by default.",
+    "plan": {
+      "lang": "en",
+      "status": "removed",
+      "goal": "Open a shell for devbox from the tray",
+      "old": "Choose your instance, then Open Shell in the tray menu.",
+      "evidence": "The notice under the running devbox instance says “Open Shell was removed from the tray.”",
+      "source": "Multipass tutorial update #5640",
+      "alternative": "Use multipass shell in a terminal. The notice does not say whether this command selects devbox by default.",
+      "image_id": "f1c3fc3eaa8eb3700b54bb764bbbe6528325ca843edfdc877007c33d905f690f"
+    }
+  },
+  {
+    "id": "05",
+    "answer": "在「设置」→「App」中点 **Safari**。你已经在这个页面了，第二行就是，位于「提醒事项」和「日历」之间。",
+    "plan": {
+      "lang": "zh",
+      "status": "moved",
+      "goal": "打开 Safari 的应用设置",
+      "old": "在「设置」首页向下滚动，点 Safari。",
+      "evidence": "在「设置」→「App」列表中，Safari 位于「提醒事项」和「日历」之间，右侧标有「应用设置」。",
+      "target": {
+        "label": "Safari",
+        "box": [
+          102,
+          490,
+          898,
+          573
+        ]
+      },
+      "image_id": "fdc856dcedb8d8643ac44633357a77c88d980d0f8643e7934c6d61c4b85ac5b5"
+    }
+  },
+  {
+    "id": "06",
+    "answer": "No. Ask an organization owner to change the visibility of **maple-labs/landing**. Your role is repository administrator, and the policy says “Only organization owners may change visibility.”",
+    "plan": {
+      "lang": "en",
+      "status": "restricted",
+      "goal": "Change the visibility of maple-labs/landing",
+      "old": "Open Settings → General and choose Change visibility.",
+      "evidence": "Change visibility is unavailable to your repository administrator account. The policy says “Only organization owners may change visibility.”",
+      "gate": "Only organization owners may change visibility.",
+      "image_id": "dbb925a0539162caf2af71cbc4c776678a149ad21d4cf30f30fefd124128f849"
+    }
+  },
+  {
+    "id": "07",
+    "answer": "You can no longer start a Jamboard session. The **Workspace update** says Google discontinued Jamboard on 31 December 2024. Remove the **Start a jam** step from the guide.",
+    "plan": {
+      "lang": "en",
+      "status": "removed",
+      "goal": "Start a new Jamboard session",
+      "old": "Select Jamboard in the app list, then Start a jam.",
+      "evidence": "The on-screen notice says “The Jamboard app was discontinued on 31 December 2024.” You can no longer start a jam.",
+      "source": "Workspace update · 31 December 2024",
+      "image_id": "bf92ba6b566e783e75c9b9a384f03e74e56b7f25e5196b54f8c2ba56b534ec40"
+    }
+  },
+  {
+    "id": "08",
+    "answer": "Could you show the full **Settings** sidebar with the repository name visible? The breadcrumb ends at “Settings / ...”, so I can’t confirm you’re in repository settings or point to **Pages** yet.",
+    "plan": {
+      "lang": "en",
+      "status": "unknown",
+      "goal": "Publish a project site with GitHub Pages",
+      "old": "Choose Pages under repository settings.",
+      "evidence": "The breadcrumb ends at “Settings / ...”. The screen shows neither the repository name nor a Pages entry.",
+      "question": "Could you share the full Settings sidebar with the repository name visible?",
+      "image_id": "3a14e44447de05b93f5bdac086b31ff2e24ef13542a5e423a9508db3361d31d6"
+    }
+  },
+  {
+    "id": "09",
+    "answer": "不能直接邀请。页面提示「本工作区要求管理员批准邀请。你的当前身份是普通成员。」请先联系工作区管理员审批邀请。",
+    "plan": {
+      "lang": "zh",
+      "status": "restricted",
+      "goal": "直接邀请新成员加入工作区",
+      "old": "点「邀请成员」并发送邀请。",
+      "evidence": "「直接发送邀请」显示为「不可用」。页面提示「本工作区要求管理员批准邀请。你的当前身份是普通成员。」",
+      "gate": "本工作区要求管理员批准邀请。你的当前身份是普通成员。",
+      "image_id": "c4f4e6631aba904a44939bf637e4fd08121e0c8d7be6720547cdec869329813e"
+    }
+  },
+  {
+    "id": "10",
+    "answer": "Click **Show more options** at the bottom of the right-click menu, below **Properties**. The same row lists **Shift + F10** as the shortcut.",
+    "plan": {
+      "lang": "en",
+      "status": "moved",
+      "goal": "Open the classic file context menu",
+      "old": "Right-click the file to see the full classic menu.",
+      "evidence": "Show more options is at the bottom of the right-click menu, below Properties. The shortcut beside it is Shift + F10.",
+      "target": {
+        "label": "Show more options",
+        "box": [
+          102,
+          685,
+          898,
+          767
+        ]
+      },
+      "image_id": "22cbf6387883c0ddb2d349da98c9195902409642c1ddb0c210b9ed7d60d47aea"
+    }
+  },
+  {
+    "id": "11",
+    "answer": "「日期与时间」页下方有关于限制的提示吗？截图只能看出「自动设置」已开启且呈灰色，无法确定原因。",
+    "plan": {
+      "lang": "zh",
+      "status": "unknown",
+      "goal": "查明为什么无法更改日期与时间的自动设置",
+      "old": "在「设置 → 通用 → 日期与时间」中关闭「自动设置」。",
+      "evidence": "「自动设置」为「开」且呈灰色。这张图没有显示停用原因。",
+      "question": "能贴出「日期与时间」页面下方有关限制的提示原文吗？",
+      "image_id": "d6f04818fd3f34748f3ac35bbcd0548a6484657bf8efcc94b8a53c895cb64ff1"
+    }
+  },
+  {
+    "id": "12",
+    "answer": "这台电脑运行 Windows 11 24H2，已不再自带写字板（WordPad）。屏幕上的「Microsoft · Windows 11 24H2 功能变更说明」确认了这一点。如果只需编辑纯文本文件，可打开「记事本」。",
+    "plan": {
+      "lang": "zh",
+      "status": "removed",
+      "goal": "在这台电脑上找到系统自带的写字板",
+      "old": "打开开始菜单，搜索 WordPad 并启动。",
+      "evidence": "这台电脑运行 Windows 11 24H2。屏幕上的说明写明「写字板（WordPad）已从本版本中移除。」",
+      "source": "Microsoft · Windows 11 24H2 功能变更说明",
+      "alternative": "如果只需编辑纯文本文件，可使用搜索结果中的「记事本」。",
+      "image_id": "be7c79066176f51447a4e7379927dc752b73365105993064b01717bbf48bdd15"
+    }
+  }
+]
