@@ -4,13 +4,13 @@
 
 Give your AI assistant the old instruction and a current screenshot. ClickMend marks the next visible control, explains a confirmed blocker, or asks for the one detail it needs. It works with Codex and Claude Code using the model you already have.
 
-[Open the interactive demo offline](https://github.com/antares-ethan/clickmend/releases/download/v0.1.0/clickmend-demo-en.html) · [Install](#install) · [Inspect the 12 cases](eval/) · [简体中文](README.zh-CN.md)
+[**Try the live interactive demo**](https://antares-ethan.github.io/clickmend/) · [Offline HTML](https://github.com/antares-ethan/clickmend/releases/download/v0.1.0/clickmend-demo-en.html) · [Install](#install) · [Inspect the 12 cases](eval/) · [简体中文](README.zh-CN.md)
 
 ![ClickMend compares two report screens, highlights Download CSV, and withholds the pointer on blocked or incomplete screens.](docs/clickmend-en.gif)
 
 ## Try it
 
-Download the [standalone HTML demo](https://github.com/antares-ethan/clickmend/releases/download/v0.1.0/clickmend-demo-en.html) and open it in a browser. Choose **Compare** and drag the divider. Try **Access restricted** and **One more clue**. The demo uses four preset decisions and original sample screens. It runs offline, including zoom and PNG export.
+Open the [**live interactive demo**](https://antares-ethan.github.io/clickmend/) in one click (or download the [offline HTML copy](https://github.com/antares-ethan/clickmend/releases/download/v0.1.0/clickmend-demo-en.html)). Choose **Compare** and drag the divider. Try **Access restricted** and **One more clue**. The demo uses four preset decisions and original sample screens. Everything runs in your browser with no install or account, including zoom and PNG export.
 
 For your own screens, install the skill and attach two images, or paste the old instruction and attach just the current screen. For a complete file export, give the assistant local paths to screenshots you have already reviewed.
 
@@ -93,6 +93,7 @@ The host creates `plan.json` from what it sees. See [the plan format](skills/cli
 ```sh
 python3 -m unittest discover -s tests -v
 python3 tools/package.py
+python3 tools/build_pages.py
 ```
 
 For the optional offline UI tests, use Node 22+ and Chrome. Set `CLICKMEND_CHROME` if it is outside a standard location.

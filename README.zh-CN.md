@@ -4,13 +4,13 @@
 
 把旧教程和当前截图交给 Codex 或 Claude Code。ClickMend 会圈出下一步，解释界面里明确写出的权限或版本限制。看不清时，它会告诉你还缺哪一张图。
 
-[下载离线交互演示](https://github.com/antares-ethan/clickmend/releases/download/v0.1.0/clickmend-demo-zh.html) · [安装包](https://github.com/antares-ethan/clickmend/releases/download/v0.1.0/clickmend-0.1.0.zip) · [12 组验证记录](eval/) · [English](README.md)
+[**在线交互演示**](https://antares-ethan.github.io/clickmend/zh/) · [离线 HTML](https://github.com/antares-ethan/clickmend/releases/download/v0.1.0/clickmend-demo-zh.html) · [安装包](https://github.com/antares-ethan/clickmend/releases/download/v0.1.0/clickmend-0.1.0.zip) · [12 组验证记录](eval/) · [English](README.md)
 
 ![拖动对照旧版与新版报表，找到 Download CSV。权限受限或截图不完整时不画箭头。](docs/clickmend-zh.gif)
 
 ## 先体验
 
-下载上方 HTML 文件，用浏览器打开。点「对照」后左右拖动，再切换到「权限受限」或「还缺一条线索」。演示用的是自制界面和预设判断，断网可用，无需安装。
+一键打开[**在线交互演示**](https://antares-ethan.github.io/clickmend/zh/)（[英文版](https://antares-ethan.github.io/clickmend/)），也可以下载[离线 HTML 文件](https://github.com/antares-ethan/clickmend/releases/download/v0.1.0/clickmend-demo-zh.html)在本地打开。点「对照」后左右拖动，再切换到「权限受限」或「还缺一条线索」。演示用的是自制界面和预设判断，无需安装或登录，支持放大查看与导出标注 PNG。
 
 ## 安装
 
